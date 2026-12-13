@@ -1,0 +1,20 @@
+# Local operating-system files
+.DS_Store
+._*
+
+# Temporary builds, Python caches and render logs
+/tmp/
+__pycache__/
+*.py[cod]
+*.log
+
+# Automatic Blender backup files. Named archives remain versioned.
+*.blend[0-9]*
+
+# Local dependencies and configuration
+node_modules/
+.venv/
+venv/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,46 @@
+{
+  "blender": "4.5.2 LTS",
+  "input_hashes_preserved": true,
+  "closed_outward_resurfaced_meshes": 46,
+  "lid_wall_m": 0.002,
+  "target_gap_m": 0.0007,
+  "flag_parented": true,
+  "images": {
+    "head_34": {
+      "width": 1500,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "head_front": {
+      "width": 1500,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "head_side": {
+      "width": 1500,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "bust": {
+      "width": 1500,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "chest_side": {
+      "width": 1500,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "front": {
+      "width": 1125,
+      "height": 1500,
+      "bit_depth": 16
+    },
+    "hero_34": {
+      "width": 1125,
+      "height": 1500,
+      "bit_depth": 16
+    }
+  },
+  "visual_approval": "pending"
+}

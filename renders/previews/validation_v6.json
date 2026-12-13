@@ -1,0 +1,232 @@
+{
+  "blender": "4.5.2 LTS",
+  "archives_and_old_renders_unchanged": true,
+  "head_geometry_unchanged": true,
+  "head_sha256": "e1a38e24d3ca84dd1bb691897903968baf9a9a83ece4c5370a6158732fb2cb24",
+  "evaluated_shells": {
+    "Waist_Flexure": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Pelvis_Frame": {
+      "vertices": 5186,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Pelvis_Integrated_Shell": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Hip_Outer_Shell_L": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Shoulder_Cap_L": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Upper_Arm_L": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Forearm_L": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Palm_L": {
+      "vertices": 5186,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Wrist_Cuff_L": {
+      "vertices": 4802,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Thigh_L": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Patella_L": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Shin_L": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Foot_Sole_L": {
+      "vertices": 4802,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Foot_Shell_L": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Hip_Outer_Shell_R": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Shoulder_Cap_R": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Upper_Arm_R": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Forearm_R": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Palm_R": {
+      "vertices": 5186,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Wrist_Cuff_R": {
+      "vertices": 4802,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Thigh_R": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Patella_R": {
+      "vertices": 5570,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Shin_R": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Foot_Sole_R": {
+      "vertices": 4802,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    },
+    "Foot_Shell_R": {
+      "vertices": 5954,
+      "closed": true,
+      "consistent_face_winding": true,
+      "positive_volume": true
+    }
+  },
+  "trim_line_max_distance_m": {
+    "V6_Shoulder_Seam_L": 3.2261960349397314e-08,
+    "V6_Hip_Panel_Seam_L": 2.6603894042010793e-08,
+    "V6_Shoulder_Seam_R": 3.122362236350814e-08,
+    "V6_Hip_Panel_Seam_R": 2.1155582166464156e-08
+  },
+  "five_digits_each_hand": true,
+  "hierarchy_cycles": false,
+  "matched_camera_and_light_settings": true,
+  "silhouette_transparency_checked": true,
+  "images": {
+    "danskbot_v6_front.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v6_side.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v6_back.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v6_hero_34.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v6_upper_body.png": [
+      1500,
+      1500,
+      16
+    ],
+    "danskbot_v6_arms_hands.png": [
+      1500,
+      1500,
+      16
+    ],
+    "danskbot_v6_hips_legs.png": [
+      1500,
+      1500,
+      16
+    ],
+    "danskbot_v5_matched_front.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v5_matched_side.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v5_matched_back.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v5_matched_hero_34.png": [
+      1125,
+      1500,
+      16
+    ],
+    "danskbot_v6_silhouette_front.png": [
+      1125,
+      1500,
+      16
+    ]
+  },
+  "visual_fidelity_approval": false,
+  "limitation": "Topology tests do not establish exact reference fidelity or collision-free articulated motion."
+}

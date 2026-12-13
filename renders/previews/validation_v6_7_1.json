@@ -1,0 +1,107 @@
+{
+  "master": {
+    "file": "danskbot_master_v6_7_1.blend",
+    "sha256": "c2e0c739f5521f01707e330e1c8adebfea394c85fff64fba4dcec842140acca3",
+    "mesh_count": 200,
+    "edge_errors_volume_self_crossings": {
+      "Head_Crown": [
+        0,
+        8.95214e-05,
+        0
+      ],
+      "Head_Ceramic_Shell": [
+        0,
+        0.0001333868,
+        0
+      ],
+      "Black_Visor": [
+        0,
+        5.72452e-05,
+        0
+      ],
+      "Sensor_Brow_Inlay": [
+        0,
+        7.352e-07,
+        0
+      ],
+      "Patella_R": [
+        0,
+        1.88252e-05,
+        0
+      ],
+      "Patella_L": [
+        0,
+        1.88252e-05,
+        0
+      ],
+      "Knee_Core_R": [
+        0,
+        0.0003134972,
+        0
+      ],
+      "Knee_Core_L": [
+        0,
+        0.0003134972,
+        0
+      ],
+      "Shin_R": [
+        0,
+        0.0019059852,
+        0
+      ],
+      "Shin_L": [
+        0,
+        0.0019059852,
+        0
+      ],
+      "Thigh_R": [
+        0,
+        0.0030135001,
+        0
+      ],
+      "Thigh_L": [
+        0,
+        0.0030135001,
+        0
+      ],
+      "Upper_Arm_R": [
+        0,
+        0.0008033006,
+        0
+      ],
+      "Upper_Arm_L": [
+        0,
+        0.0008033006,
+        0
+      ],
+      "Shoulder_Joint_R": [
+        0,
+        0.0004679537,
+        0
+      ],
+      "Shoulder_Joint_L": [
+        0,
+        0.0004679537,
+        0
+      ]
+    }
+  },
+  "studio": {
+    "file": "danskbot_studio_v6_7_1.blend",
+    "sha256": "2ee3e8f847f61bf4f94bd888b3d548c9249d78459e4d56866b3dcbfddd65150d",
+    "mesh_count": 200
+  },
+  "matching_control_meshes": 200,
+  "protected_neck": [
+    "V6_4_Neck_Base_Socket",
+    "V6_4_Neck_Lower_Shroud",
+    "V6_4_Neck_Upper_Front",
+    "V6_4_Neck_Upper_Rear",
+    "V6_4_Head_Seat",
+    "V6_4_Neck_Recessed_Seam_Back",
+    "V6_5_Upper_Perimeter_Backing",
+    "V6_5_Head_Contact_Insert",
+    "V6_5_Base_Seam_Insert",
+    "V6_5_Upper_Seam_Insert"
+  ]
+}

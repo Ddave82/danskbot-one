@@ -1,0 +1,22 @@
+{
+  "model_sha256": "43e6cfc073989b85c569792ccebc2d863835bbea309575060345a8812b550149",
+  "scope": "Static triangle-surface intersections: four pelvis panels against waist, frame and hip exteriors; no motion or whole-body clearance guarantee",
+  "pairs": {
+    "Pelvis_Front_Panel / Waist_Flexure": 0,
+    "Pelvis_Front_Panel / Pelvis_Frame": 0,
+    "Pelvis_Front_Panel / Hip_L": 0,
+    "Pelvis_Front_Panel / Hip_R": 0,
+    "Pelvis_Back_Panel / Waist_Flexure": 0,
+    "Pelvis_Back_Panel / Pelvis_Frame": 0,
+    "Pelvis_Back_Panel / Hip_L": 0,
+    "Pelvis_Back_Panel / Hip_R": 0,
+    "Pelvis_Side_L / Waist_Flexure": 0,
+    "Pelvis_Side_L / Pelvis_Frame": 0,
+    "Pelvis_Side_L / Hip_L": 0,
+    "Pelvis_Side_L / Hip_R": 0,
+    "Pelvis_Side_R / Waist_Flexure": 0,
+    "Pelvis_Side_R / Pelvis_Frame": 0,
+    "Pelvis_Side_R / Hip_L": 0,
+    "Pelvis_Side_R / Hip_R": 0
+  }
+}

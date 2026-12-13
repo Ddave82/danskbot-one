@@ -1,0 +1,15 @@
+{
+  "white_sampling": {
+    "redistributed_vertices": 5588,
+    "max_sampling_travel_m": 0.017017533574678573,
+    "note": "Tangential sample redistribution, not a silhouette displacement measure"
+  },
+  "white_fairing": {
+    "max_correction_m": 0.012492186871266886,
+    "fixed_rim_vertices": 404
+  },
+  "crown_fairing": {
+    "max_vertex_correction_m": 0.00045000000000000015,
+    "fixed_rim_vertices": 224
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "unchanged_geometry": 194,
+  "previous": {
+    "topology": {
+      "Shoulder_Underlay_L": [
+        0,
+        0
+      ],
+      "Shoulder_Cap_L": [
+        0,
+        0
+      ],
+      "Shoulder_Underlay_R": [
+        0,
+        0
+      ],
+      "Shoulder_Cap_R": [
+        0,
+        0
+      ],
+      "Shoulder_Joint_L": [
+        0,
+        0
+      ],
+      "Shoulder_Joint_R": [
+        0,
+        0
+      ]
+    },
+    "crossings": {
+      "Shoulder_Underlay_L / Torso_Back_Shell": 62,
+      "Shoulder_Underlay_L / Chest_Service_Hatch": 86,
+      "Shoulder_Underlay_L / Shoulder_Cap_L": 160,
+      "Shoulder_Cap_L / Shoulder_Underlay_L": 160,
+      "Shoulder_Underlay_R / Torso_Back_Shell": 62,
+      "Shoulder_Underlay_R / Chest_Service_Hatch": 86,
+      "Shoulder_Underlay_R / Shoulder_Cap_R": 160,
+      "Shoulder_Cap_R / Shoulder_Underlay_R": 160,
+      "Shoulder_Joint_L / Torso_Back_Shell": 198,
+      "Shoulder_Joint_L / Upper_Arm_L": 56,
+      "Shoulder_Joint_R / Torso_Back_Shell": 198,
+      "Shoulder_Joint_R / Upper_Arm_R": 56
+    }
+  },
+  "current": {
+    "topology": {
+      "Shoulder_Underlay_L": [
+        0,
+        0
+      ],
+      "Shoulder_Cap_L": [
+        0,
+        0
+      ],
+      "Shoulder_Underlay_R": [
+        0,
+        0
+      ],
+      "Shoulder_Cap_R": [
+        0,
+        0
+      ],
+      "Shoulder_Joint_L": [
+        0,
+        0
+      ],
+      "Shoulder_Joint_R": [
+        0,
+        0
+      ],
+      "V66_Bezel_Chest_Light_1": [
+        0,
+        0
+      ],
+      "V66_Bezel_Chest_Light_-1": [
+        0,
+        0
+      ]
+    },
+    "crossings": {
+      "Shoulder_Underlay_L / Shoulder_Cap_L": 330,
+      "Shoulder_Cap_L / Shoulder_Underlay_L": 330,
+      "Shoulder_Underlay_R / Shoulder_Cap_R": 330,
+      "Shoulder_Cap_R / Shoulder_Underlay_R": 330,
+      "Shoulder_Joint_L / Torso_Back_Shell": 198,
+      "Shoulder_Joint_L / Upper_Arm_L": 56,
+      "Shoulder_Joint_R / Torso_Back_Shell": 198,
+      "Shoulder_Joint_R / Upper_Arm_R": 56
+    }
+  }
+}

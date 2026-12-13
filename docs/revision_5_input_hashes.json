@@ -1,0 +1,9 @@
+{
+  "assets/reference/danskbot_design_sheet.png": "1a40f8639c7c6bdd0d6256d3c805f3558457f2ee336dfcf0478422fe979a3024",
+  "assets/reference/danskbot_head_detail.png": "18985e9541352e4f0f3f588bb2661e0e3996b6f09237dd657bd08252ee4dc46d",
+  "blender/models/danskbot_master_m1.blend": "8a0f864445917cdb2ec16acdc6d4d900e5c52809d8966ce56e048b1724054f3d",
+  "blender/models/danskbot_master_v2.blend": "d02f97cc2facc8492dbe91d0c1c58eeac619e0565a1045223a546101d6b6b9c6",
+  "blender/models/danskbot_master_v3.blend": "88d4e530ad649bbbfd8ed5f211bb8490e85729538280023ef328c86f5c239e14",
+  "blender/models/danskbot_master_v4.blend": "232130de21c160ecd44b383e2cfde1fba79cf2a2eaeeb8537d85b2b0dfcf669b",
+  "scripts/modeling/revise_head_chest_v4.py": "44c54b9d5aa498d4502c1d0d0f7d77d84478e55121e33c17c366ce4f0f3bfae7"
+}

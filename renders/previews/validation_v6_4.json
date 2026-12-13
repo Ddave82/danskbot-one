@@ -1,0 +1,55 @@
+{
+  "protected_objects": 191,
+  "maximum_world_vertex_delta_m": 1.4901161193847656e-08,
+  "unchanged_studio": true,
+  "crown_lift_anchor_preserved": true,
+  "preview_material": "A \u2014 Warm Titanium Grey (proposal only)",
+  "visual_release": false,
+  "components": {
+    "Head_Crown": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 6.432737445500568e-05
+    },
+    "V6_4_Neck_Base_Socket": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 5.653831810407955e-06
+    },
+    "V6_4_Neck_Lower_Shroud": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 1.5234313576297481e-05
+    },
+    "V6_4_Neck_Upper_Front": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 5.213627450524347e-06
+    },
+    "V6_4_Neck_Upper_Rear": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 1.0106060117775524e-05
+    },
+    "V6_4_Head_Seat": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 2.7569356130152315e-06
+    },
+    "V6_4_Neck_Recessed_Seam_Back": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 1.408256332814111e-05
+    }
+  },
+  "intersections": {},
+  "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+  "archive_byte_identical": true
+}

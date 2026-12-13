@@ -1,0 +1,23 @@
+{
+  "model_sha256": "1055e470fda71703f6aff31def898fb6b359eae0da8d56fb8478ed51ab170419",
+  "source": "blender/models/danskbot_master_v6_5.blend",
+  "material": "B",
+  "view": "crown_detail",
+  "camera_position": [
+    0.6,
+    -1,
+    1.83
+  ],
+  "camera_target": [
+    0.045,
+    -0.065,
+    1.685
+  ],
+  "ortho_scale": 0.2,
+  "samples": 32,
+  "resolution": [
+    800,
+    800
+  ],
+  "visual_release": false
+}

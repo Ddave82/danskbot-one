@@ -1,0 +1,64 @@
+{
+  "protected_objects": 195,
+  "approved_neck_preserved": true,
+  "unchanged_studio": true,
+  "selected_material": "B",
+  "finish_visual_release": false,
+  "components": {
+    "Head_Crown": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 6.396669206461864e-05,
+      "nonadjacent_self_intersections": 0
+    },
+    "Head_Ceramic_Shell": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 0.00014669476396890528,
+      "nonadjacent_self_intersections": 0
+    },
+    "V6_5_Upper_Perimeter_Backing": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 7.084255979019354e-07,
+      "nonadjacent_self_intersections": 0
+    },
+    "V6_5_Head_Contact_Insert": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 7.488898222523566e-08,
+      "nonadjacent_self_intersections": 0
+    },
+    "V6_5_Base_Seam_Insert": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 1.823850631298948e-07,
+      "nonadjacent_self_intersections": 0
+    },
+    "V6_5_Upper_Seam_Insert": {
+      "nonmanifold_edges": 0,
+      "consistent_winding": true,
+      "signed_volume": 1.5005111552278415e-07,
+      "nonadjacent_self_intersections": 0
+    }
+  },
+  "outer_surface_checks": {
+    "Head_Crown": {
+      "self_crossings_before": 0,
+      "self_crossings_after": 0,
+      "self_crossing_centres_sample": [],
+      "nearest_original_max_m": 0.00044952717144042253,
+      "nearest_original_p99_m": 0.00044682629843009633
+    },
+    "Head_Ceramic_Shell": {
+      "self_crossings_before": 3674,
+      "self_crossings_after": 0,
+      "self_crossing_centres_sample": [],
+      "nearest_original_max_m": 2.9696308047277853e-05,
+      "nearest_original_p99_m": 1.7462586220062808e-05
+    }
+  },
+  "static_intersections": {},
+  "archive_byte_identical": true,
+  "model_sha256": "fde19fd0a9ad0f40575c972961e3c0ba9ca50de3da86fe318e739191f08f76ad"
+}

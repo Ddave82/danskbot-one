@@ -1,0 +1,229 @@
+{
+  "renders": {
+    "danskbot_v6_4_A_head_34.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "b69812ca6b88ccd4238699146658dc745bceca1c92b8668e0f6e623eb1c36f02",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "head_34",
+        "camera_position": [
+          0.8,
+          -1.25,
+          1.87
+        ],
+        "camera_target": [
+          0,
+          -0.008,
+          1.589
+        ],
+        "ortho_scale": 0.405,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_A_head_side.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "6cf5ec4d2fccc678554c74b26e4164932e521ddd11b43aa329d093139045e42c",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "head_side",
+        "camera_position": [
+          3,
+          0,
+          1.589
+        ],
+        "camera_target": [
+          0,
+          -0.008,
+          1.589
+        ],
+        "ortho_scale": 0.405,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_A_head_front.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "cb96c2cf22ba2bee80f884f993276ce9a019401d185c84a2718af81066558f52",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "head_front",
+        "camera_position": [
+          0,
+          -3,
+          1.589
+        ],
+        "camera_target": [
+          0,
+          -0.008,
+          1.589
+        ],
+        "ortho_scale": 0.405,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_A_head_neck_detail.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "1cae3d19ba6511420bc0c247e53b8e1ed568947d60d6a1b9e237a06c42ebd463",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "head_neck_detail",
+        "camera_position": [
+          0.65,
+          -1.05,
+          1.57
+        ],
+        "camera_target": [
+          0,
+          0.003,
+          1.505
+        ],
+        "ortho_scale": 0.205,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_A_neck_chest_detail.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "b3ba83719d8105a0c063e94a52be7fd062f0960a6217fa4d6d9b97334c086a87",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "neck_chest_detail",
+        "camera_position": [
+          0.6,
+          -1.1,
+          1.67
+        ],
+        "camera_target": [
+          0,
+          0.004,
+          1.438
+        ],
+        "ortho_scale": 0.285,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_A_full_34.png": {
+      "width": 1350,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "d26137a15b2a821eeba8f3afcbdf9f29bda59e5c3c364b4243f19f934af4d9f6",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "A",
+        "view": "full_34",
+        "camera_position": [
+          2.7,
+          -4.5,
+          1.95
+        ],
+        "camera_target": [
+          0,
+          0,
+          0.87
+        ],
+        "ortho_scale": 1.98,
+        "samples": 128,
+        "resolution": [
+          1350,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_4_B_head_34.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "852e4bea8fd3369fe6ba424db551bac16698b2bbccc13c1d6739868b10a1eb64",
+      "render_metadata": {
+        "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+        "source": "blender/models/danskbot_master_v6_4.blend",
+        "variant": "B",
+        "view": "head_34",
+        "camera_position": [
+          0.8,
+          -1.25,
+          1.87
+        ],
+        "camera_target": [
+          0,
+          -0.008,
+          1.589
+        ],
+        "ortho_scale": 0.405,
+        "samples": 128,
+        "resolution": [
+          1800,
+          1800
+        ],
+        "visual_release": false
+      }
+    },
+    "danskbot_v6_3_matched_6_4_head_34.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "599864551ae842dc913d095a2f8a4484720b9dd974389ddb99fa8a9ed18c1519"
+    },
+    "danskbot_v6_3_matched_6_4_head_side.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "5b8f7477f5996831b2f7e4ba8bad78dc38e4ec26cf65d655aa8490e8ab2f8424"
+    },
+    "danskbot_v6_3_matched_6_4_neck_chest_detail.png": {
+      "width": 1800,
+      "height": 1800,
+      "bit_depth": 16,
+      "sha256": "f7bd10b2f4b5476a91bc661eb113e836266f8538000a17158b36d8523309b663"
+    }
+  },
+  "immutable_inputs_checked": 84,
+  "model_sha256": "3f6a226d962f636d277af2fa7b65e51e0ab0e0f2f8157e2c3d5b84d95b54152f",
+  "html_local_links_valid": true,
+  "visual_release": false
+}

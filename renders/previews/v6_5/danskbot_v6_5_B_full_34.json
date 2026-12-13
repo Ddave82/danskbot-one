@@ -1,0 +1,23 @@
+{
+  "model_sha256": "fde19fd0a9ad0f40575c972961e3c0ba9ca50de3da86fe318e739191f08f76ad",
+  "source": "blender/models/danskbot_master_v6_5.blend",
+  "material": "B",
+  "view": "full_34",
+  "camera_position": [
+    2.7,
+    -4.5,
+    1.95
+  ],
+  "camera_target": [
+    0,
+    0,
+    0.87
+  ],
+  "ortho_scale": 1.98,
+  "samples": 128,
+  "resolution": [
+    1350,
+    1800
+  ],
+  "visual_release": false
+}

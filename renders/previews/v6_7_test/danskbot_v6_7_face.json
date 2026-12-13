@@ -1,0 +1,10 @@
+{
+  "view": "face",
+  "samples": 10,
+  "size": [
+    640,
+    640
+  ],
+  "sha256": "b6d6b48328c299495b05847f15abfbabb91c761048333514ad316693c0c02466",
+  "studio": null
+}

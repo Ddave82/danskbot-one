@@ -1,0 +1,16 @@
+{
+  "blender": "4.5.2 LTS",
+  "unchanged_limb_meshes": 74,
+  "flag_parented_to_service_lid": true,
+  "chest_front_extension_m": 0.0351,
+  "rear_jaw_rise_m": 0.0295,
+  "images_1400_square": [
+    "head_34",
+    "head_front",
+    "head_side",
+    "head_back",
+    "bust",
+    "chest_side"
+  ],
+  "visual_approval": "pending"
+}

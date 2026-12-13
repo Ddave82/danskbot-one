@@ -1,0 +1,13 @@
+{
+  "blender": "4.5.2 LTS",
+  "neutral_body_unchanged": true,
+  "body_meshes_checked": 151,
+  "master_objects": 192,
+  "wave_pose_saved": true,
+  "head_ring_follows_pose": true,
+  "required_cameras_present": true,
+  "chin_low_z": 1.503,
+  "rear_underside_z": 1.544,
+  "lower_jaw_half_width": 0.0715,
+  "cheek_half_width": 0.1022
+}

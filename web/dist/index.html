@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="DanskBot One — The future moves in.">DanskBot One — Fremtiden flytter ind.</title>
+<meta name="description" content="Mød DanskBot One, Be Here Studios designkoncept for en humanoid robot til hjemmet." data-en-content="Meet DanskBot One, Be Here Studio’s concept for a humanoid household robot.">
+<meta name="theme-color" content="#f5f5f3">
+<link rel="icon" href="flag.svg" type="image/svg+xml">
+<noscript><style>.play,.controls,.angles,.dial,.stages,.about,.scroll {display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css">
+<script defer src="greeting.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12z" fill="currentColor"/></symbol></svg>
+<a class="skip" href="#start" data-en="Skip to content">Gå til indhold</a>
+<header>
+  <a class="brand" href="#start"><i class="flag"></i>DanskBot</a>
+  <nav id="menu" aria-label="Hovedmenu" data-en-label="Main navigation">
+    <a href="#start" class="active" data-en="Overview">Overblik</a>
+    <a href="#hjem" data-en="At home">I hjemmet</a>
+    <a href="#design">Design</a>
+    <a href="#indeni" data-en="Inside">Indeni</a>
+    <a href="#detaljer" data-en="Details">Detaljer</a>
+  </nav>
+  <div class="header-actions">
+    <div class="languages" role="group" aria-label="Sprog" data-en-label="Language" hidden>
+      <button lang="da" aria-label="Dansk" title="Dansk" aria-pressed="true">DA</button>
+      <button lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+    </div>
+    <a class="sheet" href="danskbot-da.pdf" download aria-label="Hent produktark" data-en-label="Download product guide"><span data-en="Product guide">Produktark</span><svg><use href="#download"/></svg></a>
+    <button class="menu-key" hidden aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section id="start" class="welcome">
+  <span id="hej" aria-hidden="true"></span>
+  <div class="hero">
+  <div class="gallery" role="group" aria-label="DanskBot One fra tre vinkler" data-en-label="DanskBot One from three angles">
+    <img class="on" src="images/campaign/launch.webp" srcset="images/campaign/small.webp 900w, images/campaign/launch.webp 2048w" sizes="(max-width:800px) 118vw, 65vw" width="2048" height="2048" alt="DanskBot One med sort visir og lysende ring set skråt forfra" data-en-alt="Three-quarter view of DanskBot One with a black visor and illuminated ring" fetchpriority="high">
+    <img fetchpriority="low" src="images/v67/profile.jpg" alt="DanskBot One i profil" data-en-alt="DanskBot One in profile" aria-hidden="true">
+    <img fetchpriority="low" src="images/v67/face.jpg" alt="DanskBot One set forfra" data-en-alt="Front view of DanskBot One" aria-hidden="true">
+    <canvas class="turn" width="1200" height="1200" aria-hidden="true"></canvas>
+  </div>
+  <div class="intro">
+    <p class="label"><b></b>DanskBot One</p>
+    <h1><span data-en="The future">Fremtiden</span><br><span data-en="moves in">flytter ind</span><span>.</span></h1>
+    <p class="lead" data-en="Meet DanskBot One, a Danish vision of a helping hand around the home.">Mød DanskBot One. Vores danske bud på en hjælpende hånd i hjemmet.</p>
+    <div class="hero-actions">
+      <a class="cta meet" href="#hjem"><span data-en="Meet One">Mød One</span><svg><use href="#arrow"/></svg></a>
+      <button class="play" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-en="Watch the film">Se filmen</span></button>
+    </div>
+  </div>
+  <div class="hello-copy" inert>
+    <p class="label"><b></b>DanskBot One</p>
+    <h2><span data-en="Hello">Hej</span><span class="hello-point">.</span></h2>
+    <p class="lead" data-en="I’m One. Come on in.">Jeg er One. Kom indenfor.</p>
+    <div class="hero-actions">
+      <a class="cta" href="#hjem"><span data-en="One at home">One i hjemmet</span><svg><use href="#arrow"/></svg></a>
+      <button class="play replay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7.5 7.5 0 1 1 1.5 7.5M5 4v6h6"/></svg>
+        <span data-en="Replay">Se igen</span>
+      </button>
+    </div>
+  </div>
+  <div class="controls" role="group" aria-label="Skift vinkel" data-en-label="Change viewing angle">
+    <button class="prev" aria-label="Forrige vinkel" data-en-label="Previous angle"><svg><use href="#arrow"/></svg></button>
+    <output aria-live="polite">01 <span>/</span> 03</output>
+    <button class="next" aria-label="Næste vinkel" data-en-label="Next angle"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <a class="scroll" href="#hjem"><i></i><span data-en="Scroll to explore">Rul for at se mere</span></a>
+  </div>
+</section>
+<section class="home" id="hjem" aria-labelledby="home-title">
+  <div class="room"><img src="images/campaign/home.jpg" srcset="images/campaign/room.jpg 1280w, images/campaign/home.jpg 2560w" sizes="(max-width:800px) 158vw, 100vw" width="2560" height="1440" loading="lazy" alt="DanskBot One ved et køkkenbord i morgensolen" data-en-alt="DanskBot One by the kitchen counter in the morning sun"></div>
+  <div class="home-copy">
+    <p class="label"><b></b><span data-en="One at home">One i hjemmet</span></p>
+    <h2 id="home-title"><span data-en="More time">Mere tid</span><br><span data-en="for each other">til hinanden</span><span>.</span></h2>
+    <p data-en="Imagine One clearing the breakfast table while you stay a little longer, finishing your conversation over the last cup of coffee.">Forestil dig, at One rydder af efter morgenmaden. Så kan I blive siddende lidt længere og tale færdig over den sidste kop kaffe.</p>
+    <a class="textlink" href="#design"><span data-en="See the design">Se designet</span><svg><use href="#arrow"/></svg></a>
+  </div>
+</section>
+<section id="design" class="design">
+  <div class="body-image"><img src="images/v67/hero.jpg" alt="Hele DanskBot One med lysegrå skaller, mørke led og Dannebrog på brystet" loading="lazy"></div>
+  <div class="story">
+    <p class="label"><b></b><span data-en="Design language">Formsprog</span></p>
+    <h2><span data-en="Made for">Skabt til</span><br><span data-en="the home">hjemmet</span><span>.</span></h2>
+    <p data-en="We started with the colours already in your home. A warm grey shell picks up the light like stone, while graphite joints give the slim silhouette definition.">Vi tog udgangspunkt i de farver, der allerede findes i et hjem. Den varme, lysegrå skal fanger lyset som natursten. Led i grafitgrå giver den slanke silhuet kontur.</p>
+    <p data-en="Look for the thin strips of light on the chest and forearms. Above them, a small Danish flag follows the curve of the shell.">Se de smalle lysstriber på brystet og underarmene. Lige over dem følger et lille Dannebrog brystets runding.</p>
+    <div class="angles" role="group" aria-label="Vis robotten fra en anden vinkel" data-en-label="View the robot from another angle">
+      <button data-view="hero" aria-pressed="true" data-en="Three-quarter" data-alt="Hele DanskBot One med lysegrå skaller, mørke led og Dannebrog på brystet" data-en-alt="Full view of DanskBot One with light grey panels, dark joints and the Danish flag on the chest">Skråt forfra</button>
+      <button data-view="front" aria-pressed="false" data-en="Front" data-alt="DanskBot One set forfra" data-en-alt="Front view of DanskBot One">Forfra</button>
+      <button data-view="side" aria-pressed="false" data-en="Side" data-alt="DanskBot One set fra siden" data-en-alt="Side view of DanskBot One">Fra siden</button>
+      <button data-view="back" aria-pressed="false" data-en="Back" data-alt="DanskBot One set bagfra" data-en-alt="Rear view of DanskBot One">Bagfra</button>
+    </div>
+    <a class="textlink" href="#profil"><span data-en="Move closer">Kom tættere på</span> <svg><use href="#arrow"/></svg></a>
+  </div>
+</section>
+<section id="profil" class="orbit" aria-labelledby="orbit-title">
+  <div class="orbit-stage">
+    <div class="orbit-image">
+      <img width="960" height="960" src="images/campaign/orbit-00.webp" srcset="images/campaign/compact/orbit-00.webp 640w, images/campaign/orbit-00.webp 960w" sizes="(max-width:600px) 85vw, 48vw" loading="lazy" alt="Visiret og den varme lysring fra front til profil" data-en-alt="The visor and warm light ring from front to profile">
+      <canvas width="960" height="960" aria-hidden="true"></canvas>
+    </div>
+    <div class="orbit-copy">
+      <p class="label"><b></b><span data-en="Light and form">Lys og form</span></p>
+      <h2 id="orbit-title"><span data-en="A friendly">Et venligt</span><br><span data-en="face">ansigt</span><span>.</span></h2>
+      <div class="orbit-caption">
+        <p data-en="Three small lenses sit just beneath the top edge of the visor. From across the room, they almost disappear into the black glass.">Tre små linser sidder lige under visirets øverste kant. På afstand forsvinder de næsten i det sorte glas.</p>
+        <p data-en="As you move around One, reflections trace a single curve from the dark crown to the pale chin.">Når du bevæger dig rundt om One, følger lyset den bløde bue fra den mørke top til den lyse hage.</p>
+        <p data-en="In profile, a slim ring of warm light frames the side of the head. You can still recognise One as the room grows dark.">I profil tegner en smal lysring en varm cirkel på siden af hovedet. Så kan du kende One, selv når mørket falder på.</p>
+      </div>
+      <div class="dial">
+        <input type="range" min="0" max="44" value="0" aria-label="Drej visningen" data-en-label="Rotate the view">
+        <div><span data-en="Front">Forfra</span><span data-en="Profile">Profil</span></div>
+      </div>
+      <a class="textlink" href="#indeni"><span data-en="Look inside">Se indeni</span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+<section id="indeni" class="inside" aria-labelledby="inside-title">
+  <span id="roentgen" class="inside-anchor" aria-hidden="true"></span>
+  <span id="bundkort" class="inside-anchor" aria-hidden="true"></span>
+  <div class="inside-stage">
+    <div class="inside-copy">
+      <p class="label"><b></b><span data-en="Concept study">Konceptstudie</span></p>
+      <h2 id="inside-title"><span data-en="Beneath">Under</span><br><span data-en="the shell">skallen</span><span>.</span></h2>
+      <div class="inside-caption">
+        <p data-en="A fine seam traces the service hatch just below the flag. Explore the layers beneath it.">En fin fuge tegner serviceklappen lige under flaget. Gå på opdagelse i lagene bag den.</p>
+        <p data-en="The shell turns to frosted glass. A line of light reveals the fine metal fins and the copper wiring on either side.">Skallen bliver til mat glas. En lysstribe fremhæver de fine køleribber og kobberledningerne på hver side.</p>
+        <p data-en="In this cutaway, the heat sink moves aside to reveal the motherboard. Notice the copper traces around the central chip.">I dette snit er køleprofilen trukket til side, så du kan se bundkortet. Se de fine kobberbaner omkring chippen i midten.</p>
+      </div>
+    </div>
+    <div class="inside-art">
+      <div class="plates">
+        <img src="images/inside/shell.jpg" width="1500" height="1800" loading="lazy" decoding="async" alt="DanskBot One med lukket serviceklap" data-en-alt="DanskBot One with the service hatch closed">
+        <img src="images/inside/xray.jpg" width="1500" height="1800" loading="lazy" decoding="async" aria-hidden="true" alt="Køleribber og kabler bag den halvtransparente brystskal" data-en-alt="Cooling fins and cables behind the translucent chest panel">
+        <div class="board-plate">
+          <img src="images/inside/board.jpg" width="1500" height="1800" loading="lazy" decoding="async" aria-hidden="true" alt="Konceptsnit med løftet klap, synligt bundkort og køleprofilen til venstre" data-en-alt="Concept cutaway with the hatch raised, the motherboard exposed and the heat sink on the left">
+          <canvas class="module" width="825" height="450" aria-hidden="true"></canvas>
+        </div>
+        <i class="scan-line" aria-hidden="true"></i>
+      </div>
+      <button class="inspect" aria-haspopup="dialog" aria-label="Forstør billedet" data-en-label="Enlarge image" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </button>
+    </div>
+    <div class="inside-controls">
+      <div class="stages" role="group" aria-label="Vælg visning" data-en-label="Choose a view">
+        <button aria-pressed="true"><small>01</small><span data-en="Shell">Skal</span></button>
+        <button aria-pressed="false"><small>02</small><span data-en="X-ray">Røntgen</span></button>
+        <button aria-pressed="false"><small>03</small><span data-en="Board">Bundkort</span></button>
+      </div>
+      <a class="textlink" href="#detaljer"><span data-en="Explore the details">Se detaljerne</span> <svg><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+<section id="detaljer" class="details">
+  <div class="copy">
+    <p class="label"><b></b><span data-en="Details">Detaljer</span></p>
+    <h2><span data-en="A closer">Et nærmere</span><br><span data-en="look">blik</span><span>.</span></h2>
+    <div class="choices">
+      <details open name="features" data-photo="face" data-alt="Tre små linser langs visirets overkant" data-en-alt="Three small lenses along the top of the visor">
+        <summary data-en="The visor">Visiret</summary>
+        <p data-en="Three small lenses follow the upper curve of the visor, blending into its glossy black surface.">Tre små linser følger visirets øverste kant. Den blanke, sorte flade samler dem i ét enkelt udtryk.</p>
+      </details>
+      <details name="features" data-photo="profile" data-alt="Rundt sideelement med en varm lysring" data-en-alt="Circular side panel with a ring of warm light">
+        <summary data-en="The light ring">Lysringen</summary>
+        <p data-en="A narrow ring of warm light outlines the circular side panel and defines the head in profile.">En smal ring af varmt lys fremhæver det runde sideparti og tegner hovedets profil.</p>
+      </details>
+      <details name="features" data-photo="knee" data-alt="Den buede knæskal omkring det mørke led" data-en-alt="Curved knee guard wrapped around the dark joint">
+        <summary data-en="The knee joint">Knæleddet</summary>
+        <p data-en="The pale knee guard follows the curve of the shin. From the side, you can see the dark pivot and the thin metal ring around it.">Den lyse knæskal følger skinnebenets kurve. Fra siden kan man se den mørke, runde akse og den smalle metalring.</p>
+      </details>
+      <details name="features" data-photo="portrait" data-alt="Dannebrog og den fine fuge omkring serviceklappen på brystet" data-en-alt="The Danish flag and the fine seam around the service hatch on the chest">
+        <summary data-en="The Danish flag">Dannebrog</summary>
+        <p data-en="The curved chest carries the Dannebrog, Denmark’s flag. Just below it, the fine seam of the service hatch follows the contour of the chest.">På det buede bryst sidder Dannebrog. Lige under flaget følger serviceklappens smalle fuge brystets form.</p>
+      </details>
+      <details name="features" data-photo="board" data-alt="Konceptsnit med løftet serviceklap og synligt bundkort" data-en-alt="Concept cutaway showing the raised service hatch and motherboard">
+        <summary data-en="Inside the shell">Under skallen</summary>
+        <p data-en="In this illustration, we’ve raised the service hatch and cut away part of the front panel. The modules show one possible layout for the robot’s interior.">Vi har løftet serviceklappen og skåret en del af fronten væk i denne illustration. Modulerne viser en idé til indretningen af robotten.</p>
+      </details>
+    </div>
+  </div>
+  <div class="study"><img loading="lazy" src="images/v67/face.jpg" alt="Tre små linser langs visirets overkant"></div>
+</section>
+<section id="produktark" class="closing">
+  <div>
+    <p class="label"><b></b>Be Here Studio</p>
+    <h2>DanskBot One<span>.</span></h2>
+    <p data-en="Take a closer look at One at home, in profile and beneath the shell. Keep all three views in one illustrated product guide.">Tag One med dig. Vi har samlet historien om designet, billeder fra hjemmet og et kig under skallen i ét produktark.</p>
+    <div class="hero-actions">
+      <a class="cta sheet" href="danskbot-da.pdf" download><span data-en="Get the PDF">Hent PDF</span><svg><use href="#download"/></svg></a>
+      <button class="play" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-en="Watch the film">Se filmen</span></button>
+    </div>
+    <small data-en="A design concept by Be Here Studio. One is not available for purchase.">Et designkoncept fra Be Here Studio. One er ikke til salg.</small>
+  </div>
+  <a class="cover sheet" href="danskbot-da.pdf" download aria-label="Hent produktark" data-en-label="Download product guide"><img loading="lazy" src="images/campaign/cover-da.jpg" width="595" height="842" alt=""></a>
+</section>
+</main>
+<footer>
+  <a href="#start" class="brand"><i class="flag"></i>DanskBot</a>
+  <button class="about" aria-haspopup="dialog"><span data-en="About the project">Om projektet</span> <svg><use href="#arrow"/></svg></button>
+  <p>© Be Here Studio</p>
+  <a href="#start"><span data-en="Back to top">Til toppen</span> <svg><use href="#arrow"/></svg></a>
+</footer>
+<dialog aria-labelledby="about-title">
+  <form method="dialog"><button aria-label="Luk" data-en-label="Close">×</button></form>
+  <p class="label"><b></b>Be Here Studio</p>
+  <h2 id="about-title">DanskBot One<span>.</span></h2>
+  <p data-en="DanskBot One is a fictional household robot. Be Here Studio created the concept to explore how Scandinavian product design and robotics might come together in the home.">DanskBot One er en fiktiv husholdningsrobot. Be Here Studio har skabt konceptet for at undersøge, hvordan skandinavisk produktdesign og robotteknologi kan mødes i hjemmet.</p>
+  <p data-en="These images are 3D renderings. The robot is not for sale.">Billederne er 3D-visualiseringer. Robotten er ikke til salg.</p>
+</dialog>
+<dialog class="inspection" aria-label="Forstørret visning" data-en-label="Enlarged view">
+  <form method="dialog"><button aria-label="Luk" data-en-label="Close">×</button></form>
+  <img alt="" width="1500" height="1800">
+</dialog>
+<dialog class="film" aria-label="DanskBot One">
+  <form method="dialog"><button aria-label="Luk" data-en-label="Close">×</button></form>
+  <div class="screen" aria-hidden="true">
+    <img class="room-film" alt="">
+    <canvas width="960" height="960"></canvas>
+    <div class="bay-film"></div>
+    <div class="greeting-film"><canvas width="1200" height="1200"></canvas></div>
+    <div class="end-film">DanskBot One<b>.</b></div>
+  </div>
+  <div class="transport">
+    <button type="button" aria-label="Afspil eller sæt på pause" data-en-label="Play or pause"></button>
+    <input type="range" aria-label="Tid" data-en-label="Time" min="0" max="19" step=".05" value="0">
+    <time>0:00 / 0:19</time>
+  </div>
+  <p class="sr" data-en="One in a sunlit kitchen. The view moves around the visor to the light ring. The chest becomes translucent to reveal the motherboard. One turns and nods.">One i et solrigt køkken. Kameraet bevæger sig rundt om visiret til lysringen. Brystet bliver gennemsigtigt, og bundkortet kommer til syne. One vender hovedet og nikker.</p>
+</dialog>
+</body></html>
+
+
+
+
+

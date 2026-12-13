@@ -1,0 +1,10 @@
+{
+  "view": "profile",
+  "samples": 10,
+  "size": [
+    640,
+    640
+  ],
+  "sha256": "c2c26af6322eea0fc56d798cfd55737d516c7ea8df162c97711992f8fc7eea5a",
+  "studio": null
+}
