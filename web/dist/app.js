@@ -308,26 +308,15 @@ const gesture=createGesture({motion,schedule});
 $('.motion-setting').onclick=()=>motion.setEnabled(motion.matches);
 motion.addEventListener('change',()=>{lastProgress=-1;schedule();});
 for(const photo of all('.surface-photo')) photo.onclick=()=>inspect(photo.querySelector('img'));
-const rail=$('.surface-rail');
-function slideSurfaces(direction) {
-  const amount=rail.querySelector('figure').getBoundingClientRect().width+24;
-  rail.scrollBy({left:amount*direction,behavior:motion.matches?'instant':'smooth'});
-}
-$('.surface-prev').onclick=()=>slideSurfaces(-1);
-$('.surface-next').onclick=()=>slideSurfaces(1);
-rail.onkeydown=e=>{
-  if(e.target!==rail)return;
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slideSurfaces(e.key==='ArrowRight'?1:-1);}
+const surfaceFigures=all('.surface-rail figure');
+for(const [i,choice] of all('.surface-choice').entries()) choice.onclick=()=>{
+  surfaceFigures.forEach((figure,j)=>{
+    figure.classList.toggle('selected',i===j);
+    figure.querySelector('.surface-choice').setAttribute('aria-pressed',String(i===j));
+    figure.querySelector('.surface-photo').inert=i!==j;
+  });
 };
-const surfaceProgress=()=>{
-  const left=rail.scrollLeft;
-  const max=rail.scrollWidth-rail.clientWidth;
-  $('.surface-prev').disabled=left<2;
-  $('.surface-next').disabled=left>max-2;
-};
-rail.addEventListener('scroll',surfaceProgress,{passive:true});
-addEventListener('resize',surfaceProgress);
-surfaceProgress();
+$('.surface-choice').click();
 
 bodyImage.addEventListener('touchstart', event => {start=event.touches[0];}, {passive:true});
 bodyImage.addEventListener('touchend', event => {

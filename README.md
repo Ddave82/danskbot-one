@@ -6,7 +6,7 @@
 
 Die [lokale Produktseite](web/dist/index.html) bietet Dänisch und Englisch, einen Kurzfilm, die Kamerafahrt, drei Innenansichten und zwei Produktblätter. [Aufruf, Renderquellen und Build](docs/LAUNCH.md) sind dokumentiert.
 
-Die [aktuelle Ausbaurunde](docs/WEB_REFINEMENT_1.md) ergänzt eine Ganzkörpergeste, drei Materialaufnahmen, Filmkapitel und eine speichersparende Bildverwaltung. Die gelieferten statischen Dateien sind direkt lauffähig.
+Die [aktuelle Ausbaurunde](docs/WEB_REFINEMENT_2.md) zeigt eine textile Handvariante, einen kleinen Tanz und eine kompaktere Detailpräsentation. Filmkapitel und speichersparende Bildverwaltung stammen aus der [ersten Ausbaurunde](docs/WEB_REFINEMENT_1.md). Die gelieferten statischen Dateien sind direkt lauffähig.
 
 ```sh
 npm run dev

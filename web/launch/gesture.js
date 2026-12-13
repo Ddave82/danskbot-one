@@ -7,32 +7,32 @@ function createGesture({motion,schedule}) {
   const toggle=stage.querySelector('button');
   const slider=stage.querySelector('input');
   const compact=innerWidth<=600 || navigator.connection?.saveData;
-  const frames=new FrameSequence({count:61,capacity:compact?16:24,
-    url:i=>'images/gesture/'+(compact?'compact/':'')+'wave-'+String(i+1).padStart(2,'0')+'.webp',
+  const frames=new FrameSequence({count:49,capacity:compact?16:24,
+    url:i=>'images/dance/'+(compact?'compact/':'')+'dance-'+String(i+1).padStart(2,'0')+'.webp',
     changed:()=>{if(!document.querySelector('.film[open]'))draw();schedule();}});
   let playing=false,selected=false,position=0,clock,origin,shown=false,autoplayed=false;
   function draw() {
     if(!selected)return;
     if(frames.draw(canvas,position))stage.classList.add('decoded');
     slider.value=String(Math.round(position));
-    slider.style.setProperty('--played',(position/60*100)+'%');
+    slider.style.setProperty('--played',(position/48*100)+'%');
   }
   function pause() {
     playing=false;
     cancelAnimationFrame(clock);
-    toggle.textContent=position>=60?'↻':'▶';
+    toggle.textContent=position>=48?'↻':'▶';
     toggle.setAttribute('aria-pressed','false');
   }
   function play() {
-    if(position>=60)position=0;
+    if(position>=48)position=0;
     playing=true;
     toggle.textContent='Ⅱ';
     toggle.setAttribute('aria-pressed','true');
-    origin=performance.now()-position/60*4200;
+    origin=performance.now()-position/48*3200;
     function tick(now) {
-      position=Math.min(60,(now-origin)/4200*60);
+      position=Math.min(48,(now-origin)/3200*48);
       draw();
-      if(position>=60)pause();
+      if(position>=48)pause();
       else clock=requestAnimationFrame(tick);
     }
     clock=requestAnimationFrame(tick);
@@ -69,6 +69,6 @@ function createGesture({motion,schedule}) {
   // The static fallback is shown with reduced motion. The gesture is always
   // available via its button, with keyboard seeking and explicit playback.
   if(!motion.matches) select();
-  return {pause,prepare:()=>frames.prepare(0),draw:(surface,p)=>frames.draw(surface,p*60),
+  return {pause,prepare:()=>frames.prepare(0),draw:(surface,p)=>frames.draw(surface,p*48),
     releaseIfAway:()=>{if(!shown)frames.release();}};
 }

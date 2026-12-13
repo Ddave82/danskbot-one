@@ -128,26 +128,27 @@ async function build() {
     }
   }
   for(const name of ['shell','light','hand']) {
-    const source=join(proof ? preview : final,'surfaces',name+'.png');
+    const source=name==='hand' ? join(proof ? preview : final,'dance_textile','hand.png') : join(proof ? preview : final,'surfaces',name+'.png');
     const info=verified(source);
     assert.equal(info.source,studio);
     const meta=await sharp(source).metadata();
-    if(!proof)assert.deepEqual([meta.width,meta.height,meta.depth],[1700,1360,'ushort']);
+    if(!proof)assert.deepEqual([meta.width,meta.height,meta.depth],name==='hand'?[1500,1200,'ushort']:[1700,1360,'ushort']);
     const dir=join(stage,'images/surfaces');
     fs.mkdirSync(dir,{recursive:true});
     await sharp(source).jpeg({quality:95,chromaSubsampling:'4:4:4'}).toFile(join(dir,name+'.jpg'));
   }
-  const wave=join(stage,'images/gesture');
+  fs.rmSync(join(stage,'images/gesture'),{recursive:true,force:true});
+  const wave=join(stage,'images/dance');
   fs.mkdirSync(join(wave,'compact'),{recursive:true});
   let waveCamera;
-  for(let i=1;i<=61;i++) {
-    const name='wave-'+String(i).padStart(2,'0');
-    let source=join(final,'gesture',name+'.webp');
+  for(let i=1;i<=49;i++) {
+    const name='dance-'+String(i).padStart(2,'0');
+    let source=join(final,'dance_textile',name+'.webp');
     const target=join(wave,name+'.webp');
     if(proof && !fs.existsSync(source.replace(/\.webp$/,'.json'))) {
-      const available=[1,24,37,49,61];
+      const available=[1,13,25,37,49];
       const close=available.reduce((a,b)=>Math.abs(i-a)<Math.abs(i-b)?a:b);
-      source=join(preview,'gesture','wave-'+String(close).padStart(2,'0')+'.png');
+      source=join(preview,'dance_textile','dance-'+String(close).padStart(2,'0')+'.png');
       await sharp(source).webp({quality:95}).toFile(target);
     } else {
       const info=verified(source);
@@ -155,8 +156,7 @@ async function build() {
       assert.equal(info.frame,i);
       waveCamera??=info.matrix;
       assert.deepEqual(info.matrix,waveCamera);
-      assert(info.shoulder.every(Number.isFinite));
-      assert(info.wrist.every(Number.isFinite));
+
       const meta=await sharp(source).metadata();
       assert.deepEqual([meta.width,meta.height],[960,1200]);
       fs.copyFileSync(source,target);

@@ -648,3 +648,34 @@ details { scroll-margin-block-start:12px }
 }
 
 
+
+/* Compact detail study. One photograph beside three quiet text choices. */
+.surfaces {padding-block:64px 72px;background:#f6f6f4}
+.surface-heading {margin-bottom:28px;align-items:center}
+.surface-heading h2 {font-size:clamp(38px,4vw,64px);margin-top:16px}
+.surface-heading>p {font-size:17px;max-width:23em}
+.surface-rail {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:0 clamp(30px,7vw,100px);padding:0 var(--edge);overflow:visible;scroll-snap-type:none;max-width:1600px;margin:auto}
+.surface-rail figure {display:contents}
+.surface-photo {grid-column:1;grid-row:1/span 3;align-self:center;opacity:0;visibility:hidden;pointer-events:none;border-radius:14px;max-width:510px;transition:opacity .28s}
+.selected .surface-photo {opacity:1;visibility:visible;pointer-events:auto}
+.surface-photo img {aspect-ratio:5/4;max-height:430px;object-fit:cover}
+.surface-rail figcaption {grid-column:2;padding:20px 0;max-width:100%;border-top:1px solid #2222;opacity:.5;transition:opacity .25s}
+.surface-rail .selected figcaption {opacity:1}
+.surface-rail figcaption small {display:none}
+.surface-rail h3 {font-size:clamp(21px,2vw,29px);margin:0 0 9px}
+.surface-choice {text-align:left;min-height:36px;font:inherit;letter-spacing:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.surface-choice:after {content:'↗';font-size:20px;font-weight:400;color:#858b87}
+.surface-choice[aria-pressed=true]:after {color:#b62935}
+.surface-rail figcaption p {font-size:16px;line-height:1.45;max-width:29em}
+.surface-photo>span {width:38px;height:38px;font-size:21px;right:13px;bottom:13px}
+@media(max-width:800px){
+ .surfaces {padding-block:48px}
+ .surface-heading h2 {font-size:clamp(34px,8.5vw,47px)}
+ .surface-heading>p {font-size:16px}
+ .surface-rail {grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(3,auto);gap:0}
+ .surface-photo {grid-column:1;grid-row:1;max-width:100%;margin-bottom:22px}
+ .surface-photo img {max-height:280px;aspect-ratio:1.4}
+ .surface-rail figcaption {grid-column:1;padding-block:14px}
+ .surface-rail h3 {font-size:21px;margin-bottom:5px}
+ .surface-rail figcaption p {font-size:15px}
+}
