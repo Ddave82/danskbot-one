@@ -1,0 +1,14 @@
+{
+  "name": "danskbot-one",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DanskBot One product presentation by Be Here Studio",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory web/dist",
+    "build": "node scripts/export/build_launch.cjs",
+    "test": "node --test scripts/testing/*.test.cjs",
+    "package": "python3 scripts/export/package_site.py"
+  },
+  "devDependencies": { "sharp": "0.35.5" }
+}

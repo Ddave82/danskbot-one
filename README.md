@@ -6,6 +6,22 @@
 
 Die [lokale Produktseite](web/dist/index.html) bietet Dänisch und Englisch, einen Kurzfilm, die Kamerafahrt, drei Innenansichten und zwei Produktblätter. [Aufruf, Renderquellen und Build](docs/LAUNCH.md) sind dokumentiert.
 
+Die [aktuelle Ausbaurunde](docs/WEB_REFINEMENT_1.md) ergänzt eine Ganzkörpergeste, drei Materialaufnahmen, Filmkapitel und eine speichersparende Bildverwaltung. Die gelieferten statischen Dateien sind direkt lauffähig.
+
+```sh
+npm run dev
+```
+
+Anschließend [die lokale Website](http://127.0.0.1:4173/) öffnen. Zum erneuten Exportieren Node.js ab 20.9 und Python ab 3.10 installieren, dann die Build-Abhängigkeiten einrichten.
+
+```sh
+npm ci
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/export/requirements.txt
+PYTHON=.venv/bin/python npm run build
+npm test
+```
+
 Projektstruktur, Gestaltungsgrundlagen und Blender-Workflow sind dokumentiert. Mehrere editierbare Außenmodellstudien wurden mit Blender und Cycles erzeugt. Die visuelle Freigabe steht aus. Die erste Studie ist im [Meilensteinbericht](docs/MILESTONE_1.md) archiviert. Das freigegebene Design-Sheet unter `assets/reference/danskbot_design_sheet.png` bleibt die verbindliche Masterreferenz. Technische Werte und Nutzenversprechen darin sind Konzeptangaben, keine verifizierten Produktspezifikationen.
 
 [Aktueller Kontrollstand V6.7.1](docs/REVISION_6_7.md) mit überarbeitetem Kopf, hellgrauem Gehäuse, neuen Kniepartien und separater Schnittansicht. Visuelle Abnahme offen.

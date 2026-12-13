@@ -7,9 +7,11 @@
 <meta name="description" content="Mød DanskBot One, Be Here Studios designkoncept for en humanoid robot til hjemmet." data-en-content="Meet DanskBot One, Be Here Studio’s concept for a humanoid household robot.">
 <meta name="theme-color" content="#f5f5f3">
 <link rel="icon" href="flag.svg" type="image/svg+xml">
-<noscript><style>.play,.controls,.angles,.dial,.stages,.about,.scroll {display:none!important}</style></noscript>
+<noscript><style>.play,.controls,.angles,.dial,.stages,.about,.scroll,.motion-setting,.surface-pagination {display:none!important}</style></noscript>
 <link rel="stylesheet" href="style.css">
+<script defer src="frames.js"></script>
 <script defer src="greeting.js"></script>
+<script defer src="gesture.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -84,20 +86,44 @@
   </div>
 </section>
 <section id="design" class="design">
-  <div class="body-image"><img src="images/v67/hero.jpg" alt="Hele DanskBot One med lysegrå skaller, mørke led og Dannebrog på brystet" loading="lazy"></div>
+  <div class="body-image">
+    <img src="images/v67/hero.jpg" alt="Hele DanskBot One med lysegrå skaller, mørke led og Dannebrog på brystet" loading="lazy">
+    <div class="gesture" hidden>
+      <img src="images/gesture/wave-01.webp" width="960" height="1200" loading="lazy" alt="One løfter armen, vinker og sænker den igen" data-en-alt="One raises an arm, waves and lowers it again">
+      <canvas width="960" height="1200" aria-hidden="true"></canvas>
+      <div class="gesture-controls">
+        <button class="gesture-play" aria-label="Afspil eller sæt bevægelsen på pause" data-en-label="Play or pause the gesture" aria-pressed="false">▶</button>
+        <input type="range" min="0" max="60" value="0" aria-label="Bevæg armen" data-en-label="Move the arm">
+      </div>
+    </div>
+  </div>
   <div class="story">
     <p class="label"><b></b><span data-en="Design language">Formsprog</span></p>
     <h2><span data-en="Made for">Skabt til</span><br><span data-en="the home">hjemmet</span><span>.</span></h2>
     <p data-en="We started with the colours already in your home. A warm grey shell picks up the light like stone, while graphite joints give the slim silhouette definition.">Vi tog udgangspunkt i de farver, der allerede findes i et hjem. Den varme, lysegrå skal fanger lyset som natursten. Led i grafitgrå giver den slanke silhuet kontur.</p>
     <p data-en="Look for the thin strips of light on the chest and forearms. Above them, a small Danish flag follows the curve of the shell.">Se de smalle lysstriber på brystet og underarmene. Lige over dem følger et lille Dannebrog brystets runding.</p>
     <div class="angles" role="group" aria-label="Vis robotten fra en anden vinkel" data-en-label="View the robot from another angle">
+      <button class="gesture-select" aria-pressed="false" data-en="In motion">I bevægelse</button>
       <button data-view="hero" aria-pressed="true" data-en="Three-quarter" data-alt="Hele DanskBot One med lysegrå skaller, mørke led og Dannebrog på brystet" data-en-alt="Full view of DanskBot One with light grey panels, dark joints and the Danish flag on the chest">Skråt forfra</button>
       <button data-view="front" aria-pressed="false" data-en="Front" data-alt="DanskBot One set forfra" data-en-alt="Front view of DanskBot One">Forfra</button>
       <button data-view="side" aria-pressed="false" data-en="Side" data-alt="DanskBot One set fra siden" data-en-alt="Side view of DanskBot One">Fra siden</button>
       <button data-view="back" aria-pressed="false" data-en="Back" data-alt="DanskBot One set bagfra" data-en-alt="Rear view of DanskBot One">Bagfra</button>
     </div>
-    <a class="textlink" href="#profil"><span data-en="Move closer">Kom tættere på</span> <svg><use href="#arrow"/></svg></a>
+    <a class="textlink" href="#overflader"><span data-en="Move closer">Kom tættere på</span> <svg><use href="#arrow"/></svg></a>
   </div>
+</section>
+<section class="surfaces" id="overflader" aria-labelledby="surface-title">
+  <div class="surface-heading">
+    <div><p class="label"><b></b><span data-en="Considered up close">Gennemtænkt på nært hold</span></p>
+    <h2 id="surface-title"><span data-en="Every curve.">Hver en kurve.</span><br><span data-en="Every detail.">Hver en detalje.</span></h2></div>
+    <p data-en="Look closer. Follow the seam across the chest, the light around the head and the joints along each finger.">Kom tættere på. Følg fugen over brystet, lyset rundt om hovedet og leddene i hver finger.</p>
+  </div>
+  <div class="surface-rail" tabindex="0" role="group" aria-label="Tre detaljer. Brug piletasterne til at se mere." data-en-label="Three details. Use the arrow keys to explore.">
+    <figure><button class="surface-photo" aria-haspopup="dialog" aria-label="Forstør brystets overflade" data-en-label="Enlarge the chest surface"><img src="images/surfaces/shell.jpg" loading="lazy" width="1700" height="1360" alt="Dannebrog og serviceklappens fuge på den buede lysegrå brystskal" data-en-alt="Danish flag and the fine hatch seam on the curved pale grey chest"><span aria-hidden="true">↗</span></button><figcaption><small>01 /</small><h3 data-en="A quiet presence.">Et roligt udtryk.</h3><p data-en="Warm grey catches the daylight. A fine seam follows the chest, with the Danish flag just above it.">Varm lysegrå fanger dagslyset. En fin fuge følger brystet, med Dannebrog lige over.</p></figcaption></figure>
+    <figure><button class="surface-photo" aria-haspopup="dialog" aria-label="Forstør lysringen" data-en-label="Enlarge the light ring"><img src="images/surfaces/light.jpg" loading="lazy" width="1700" height="1360" alt="Den varme lysring i den runde side af hovedet" data-en-alt="The warm light ring in the circular side of the head"><span aria-hidden="true">↗</span></button><figcaption><small>02 /</small><h3 data-en="A little warmth.">Lidt varme.</h3><p data-en="The slim ring of light softens the transition from the dark crown to the pale shell.">Den smalle lysring giver varme til mødet mellem den mørke top og den lyse skal.</p></figcaption></figure>
+    <figure><button class="surface-photo" aria-haspopup="dialog" aria-label="Forstør hånden" data-en-label="Enlarge the hand"><img src="images/surfaces/hand.jpg" loading="lazy" width="1700" height="1360" alt="Håndens separate fingre og mørke led under den lyse underarm" data-en-alt="Separate fingers and dark joints beneath the pale forearm"><span aria-hidden="true">↗</span></button><figcaption><small>03 /</small><h3 data-en="Made to reach out.">Skabt til at række ud.</h3><p data-en="Pale finger shells meet dark joints. A familiar hand, shaped one small part at a time.">Lyse fingerskaller møder mørke led. En velkendt hånd, formet én lille del ad gangen.</p></figcaption></figure>
+  </div>
+  <div class="surface-pagination"><p data-en="Slide to explore the details">Skub for at se detaljerne</p><div><button class="surface-prev" aria-label="Forrige detalje" data-en-label="Previous detail">←</button><button class="surface-next" aria-label="Næste detalje" data-en-label="Next detail">→</button></div></div>
 </section>
 <section id="profil" class="orbit" aria-labelledby="orbit-title">
   <div class="orbit-stage">
@@ -205,6 +231,7 @@
   <a href="#start" class="brand"><i class="flag"></i>DanskBot</a>
   <button class="about" aria-haspopup="dialog"><span data-en="About the project">Om projektet</span> <svg><use href="#arrow"/></svg></button>
   <p>© Be Here Studio</p>
+  <button class="motion-setting" aria-pressed="true"><i aria-hidden="true"></i><span data-en="Animations">Animationer</span></button>
   <a href="#start"><span data-en="Back to top">Til toppen</span> <svg><use href="#arrow"/></svg></a>
 </footer>
 <dialog aria-labelledby="about-title">
@@ -225,12 +252,20 @@
     <canvas width="960" height="960"></canvas>
     <div class="bay-film"></div>
     <div class="greeting-film"><canvas width="1200" height="1200"></canvas></div>
+    <div class="gesture-film"><canvas width="960" height="1200"></canvas></div>
     <div class="end-film">DanskBot One<b>.</b></div>
+  </div>
+  <div class="film-chapters" role="group" aria-label="Filmens kapitler" data-en-label="Film chapters">
+    <button data-time="0" aria-pressed="true" data-en="At home">I hjemmet</button>
+    <button data-time="4.3" aria-pressed="false" data-en="Light">Lys</button>
+    <button data-time="8.5" aria-pressed="false" data-en="Inside">Indeni</button>
+    <button data-time="13.6" aria-pressed="false" data-en="Hello">Hej</button>
+    <button data-time="17" aria-pressed="false" data-en="In motion">I bevægelse</button>
   </div>
   <div class="transport">
     <button type="button" aria-label="Afspil eller sæt på pause" data-en-label="Play or pause"></button>
-    <input type="range" aria-label="Tid" data-en-label="Time" min="0" max="19" step=".05" value="0">
-    <time>0:00 / 0:19</time>
+    <input type="range" aria-label="Tid" data-en-label="Time" min="0" max="24" step=".05" value="0">
+    <time>0:00 / 0:24</time>
   </div>
   <p class="sr" data-en="One in a sunlit kitchen. The view moves around the visor to the light ring. The chest becomes translucent to reveal the motherboard. One turns and nods.">One i et solrigt køkken. Kameraet bevæger sig rundt om visiret til lysringen. Brystet bliver gennemsigtigt, og bundkortet kommer til syne. One vender hovedet og nikker.</p>
 </dialog>

@@ -12,64 +12,28 @@ function createGreeting({motion, schedule, resetView}) {
   const scroll = get('.scroll');
   const replay = get('.replay');
   const max = 48;
-  const frames = new Map();
   const compact = innerWidth<=600 || navigator.connection?.saveData;
   const dimension = compact ? 680 : 1200;
   canvas.width = canvas.height = dimension;
   const folder='images/greeting/'+(compact?'compact/':'');
-  let generation=0, loading, enabled=false, last=-1, position=0;
+  let enabled=false, last=-1, position=0;
   let tour, lead=0, travel=0, replayPosition=null, visible=true;
+  const sequence=new FrameSequence({count:49,capacity:compact?16:22,
+    url:i=>folder+'hello-'+String(i+1).padStart(2,'0')+'.webp',
+    changed:()=>{if(visible && position>0 && !document.querySelector('.film[open]'))paint();schedule();}});
   const unit = n => Math.min(1,Math.max(0,n));
   function ramp(p,start,end) {
     const n=unit((p-start)/(end-start));
     return n*n*(3-2*n);
   }
   function draw(surface,n) {
-    const index=Math.round(max*unit(n));
-    let frame;
-    for (let i=0;i<=max;i++) {
-      const match=frames.get(index-i) || frames.get(index+i);
-      if (match) { frame=match; break; }
-    }
-    if (!frame) return false;
-    if (surface.dataset.pose!==frame.src) {
-      const ctx=surface.getContext('2d');
-      ctx.globalCompositeOperation='copy';
-      ctx.drawImage(frame,0,0,surface.width,surface.height);
-      surface.dataset.pose=frame.src;
-    }
-    return true;
+    return sequence.draw(surface,max*unit(n));
   }
   function prepare() {
-    if (loading) return loading;
-    const token=++generation;
-    // Fill the widest gaps first. Even a partially received sequence can reverse.
-    const queue=[0,max];
-    for (const step of [24,12,6,3,1]) {
-      for(let i=step;i<max;i+=step) if(!queue.includes(i)) queue.push(i);
-    }
-    async function worker() {
-      while (queue.length && generation===token) {
-        const index=queue.shift();
-        const img=new Image();
-        img.decoding='async';
-        img.fetchPriority='low';
-        img.src=folder+'hello-'+String(index+1).padStart(2,'0')+'.webp';
-        try {
-          await img.decode();
-          if (generation!==token) return;
-          frames.set(index,img);
-          if (visible && position>0) paint();
-        } catch { /* Leave the nearest good frame on screen. */ }
-      }
-    }
-    loading=Promise.all(Array.from({length:4},worker));
-    return loading;
+    sequence.prepare();
   }
   function release() {
-    generation++;
-    loading=null;
-    frames.clear();
+    sequence.release();
   }
   function paint() {
     const pose=replayPosition ?? unit((position-.065)/.83);

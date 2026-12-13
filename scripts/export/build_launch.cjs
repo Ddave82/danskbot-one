@@ -29,9 +29,10 @@ function campaign(name) {
 }
 async function build() {
   for (const dir of ['campaign','inside','v67']) fs.mkdirSync(join(stage,'images',dir),{recursive:true});
-  for (const file of ['greeting.js','app.js','style.css','index.html','flag.svg']) fs.copyFileSync(join(src,file),join(stage,file));
+  for (const file of ['frames.js','gesture.js','greeting.js','app.js','style.css','index.html','flag.svg']) fs.copyFileSync(join(src,file),join(stage,file));
   execFileSync(process.execPath,['--check',join(stage,'app.js')]);
   execFileSync(process.execPath,['--check',join(stage,'greeting.js')]);
+  for(const name of ['frames.js','gesture.js'])execFileSync(process.execPath,['--check',join(stage,name)]);
   const html=fs.readFileSync(join(stage,'index.html'),'utf8');
   for (const hash of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="'+hash[1]+'"'),hash[1]);
   const views=new Set(['profile','face',...Array.from(html.matchAll(/data-(?:view|photo)="([^"]+)"/g),m=>m[1])]);
@@ -126,6 +127,43 @@ async function build() {
         .webp({quality:94,alphaQuality:98}).toFile(join(target,'compact',names(i)+'.webp'));
     }
   }
+  for(const name of ['shell','light','hand']) {
+    const source=join(proof ? preview : final,'surfaces',name+'.png');
+    const info=verified(source);
+    assert.equal(info.source,studio);
+    const meta=await sharp(source).metadata();
+    if(!proof)assert.deepEqual([meta.width,meta.height,meta.depth],[1700,1360,'ushort']);
+    const dir=join(stage,'images/surfaces');
+    fs.mkdirSync(dir,{recursive:true});
+    await sharp(source).jpeg({quality:95,chromaSubsampling:'4:4:4'}).toFile(join(dir,name+'.jpg'));
+  }
+  const wave=join(stage,'images/gesture');
+  fs.mkdirSync(join(wave,'compact'),{recursive:true});
+  let waveCamera;
+  for(let i=1;i<=61;i++) {
+    const name='wave-'+String(i).padStart(2,'0');
+    let source=join(final,'gesture',name+'.webp');
+    const target=join(wave,name+'.webp');
+    if(proof && !fs.existsSync(source.replace(/\.webp$/,'.json'))) {
+      const available=[1,24,37,49,61];
+      const close=available.reduce((a,b)=>Math.abs(i-a)<Math.abs(i-b)?a:b);
+      source=join(preview,'gesture','wave-'+String(close).padStart(2,'0')+'.png');
+      await sharp(source).webp({quality:95}).toFile(target);
+    } else {
+      const info=verified(source);
+      assert.equal(info.source,studio);
+      assert.equal(info.frame,i);
+      waveCamera??=info.matrix;
+      assert.deepEqual(info.matrix,waveCamera);
+      assert(info.shoulder.every(Number.isFinite));
+      assert(info.wrist.every(Number.isFinite));
+      const meta=await sharp(source).metadata();
+      assert.deepEqual([meta.width,meta.height],[960,1200]);
+      fs.copyFileSync(source,target);
+    }
+    await sharp(target).resize({width:600,withoutEnlargement:true}).webp({quality:94})
+      .toFile(join(wave,'compact',name+'.webp'));
+  }
   const front=join(stage,'guide-cover.jpg');
   await sharp(main).flatten({background:'#efefed'}).jpeg({quality:96,chromaSubsampling:'4:4:4'}).toFile(front);
   execFileSync(process.env.PYTHON || 'python3',[join(__dirname,'guide.py'),stage,front],{stdio:'inherit'});
@@ -136,7 +174,17 @@ async function build() {
       assert(fs.existsSync(join(stage,asset)),asset);
     }
   }
-  for (const name of ['images','flag.svg','danskbot-da.pdf','danskbot-en.pdf','style.css','greeting.js','app.js','index.html']) {
+  function inventory(dir,prefix='') {
+    return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
+      const path=join(dir,entry.name),relative=prefix+entry.name;
+      if(entry.isDirectory())return inventory(path,relative+'/');
+      if(entry.name==='guide-cover.jpg' || entry.name==='site-manifest.json')return [];
+      assert(!entry.isSymbolicLink(),'Unexpected symlink '+relative);
+      return [{path:relative,sha256:sha(path),bytes:fs.statSync(path).size}];
+    });
+  }
+  fs.writeFileSync(join(stage,'site-manifest.json'),JSON.stringify({version:1,files:inventory(stage)},null,2)+'\n');
+  for (const name of ['images','flag.svg','danskbot-da.pdf','danskbot-en.pdf','style.css','frames.js','gesture.js','greeting.js','app.js','index.html','site-manifest.json']) {
     const target=join(dst,name);
     fs.mkdirSync(dirname(target),{recursive:true});
     if (name==='images') fs.cpSync(join(stage,name),target,{recursive:true});

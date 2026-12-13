@@ -4,6 +4,7 @@
 
 # Temporary builds, Python caches and render logs
 /tmp/
+/web/dist/review/
 __pycache__/
 *.py[cod]
 *.log

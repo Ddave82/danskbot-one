@@ -8,7 +8,7 @@ Dänisch ist die Standardsprache. Über **DA / EN** im Kopfbereich lässt sich d
 
 Die drei Kopfansichten lassen sich per Schaltfläche, Wischgeste oder Pfeiltasten bei fokussierter Steuerung wechseln. Beim Scrollen verschieben sich die Bilder leicht, die Ganzkörperansicht zoomt heraus und die Texte erscheinen gestaffelt. Im Detailbereich wechselt das Bild mit der Auswahl. Die Systemeinstellung für reduzierte Bewegung deaktiviert die Effekte.
 
-Die [aktuelle lokale Fassung](LAUNCH.md) nutzt V6.7.1. Die Quellen stehen in `web/launch/`. Die Website zeigt den Roboter in einer Küche, animiert eine Kamerafahrt aus 45 Renderings und überblendet drei Ansichten der Serviceöffnung. Das Produktblatt steht auf Dänisch und Englisch zum Download bereit. Der folgende Entwurf dokumentiert auch weiterführende Ideen wie Echtzeit-3D und mechanische Animationen, für die keine Freigabe vorliegt.
+Die [aktuelle lokale Fassung](LAUNCH.md) nutzt V6.7.1. Die Quellen stehen in `web/launch/`. Die [Ausbaurunde 1](WEB_REFINEMENT_1.md) dokumentiert Ganzkörpergeste, Materialgalerie und die neue Bildverwaltung. Die Website zeigt den Roboter in einer Küche, animiert eine Kamerafahrt aus 45 Renderings und überblendet drei Ansichten der Serviceöffnung. Das Produktblatt steht auf Dänisch und Englisch zum Download bereit. Der folgende Entwurf dokumentiert auch weiterführende Ideen wie Echtzeit-3D und mechanische Animationen, für die keine Freigabe vorliegt.
 
 ## Vision und Sprache
 

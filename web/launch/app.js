@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const gallery = $('.gallery');
 const photos = [...gallery.querySelectorAll('img')];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = motionPreference();
 let slide = 0;
 function show(direction) {
   slide = (slide + direction + photos.length) % photos.length;
@@ -127,43 +127,15 @@ function seek(section, fraction, behavior) {
   schedule();
 }
 const moduleLayer=$('.board-plate .module');
-const slides=[];
-let loadSlides;
-function preloadCooling() {
-  if (loadSlides) return loadSlides;
-  const queue=[0,28,14,7,21,...Array.from({length:29},(_,i)=>i).filter(i=>i%7)];
-  async function decode() {
-    while(queue.length) {
-      const index=queue.shift();
-      const img=new Image();
-      img.src='images/cooling/slide-'+String(index).padStart(2,'0')+'.webp';
-      try {
-        await img.decode();
-        slides[index]=img;
-        lastProgress=-1;
-        schedule();
-      } catch { /* The full resolution still is also the fallback. */ }
-    }
-  }
-  loadSlides=Promise.all(Array.from({length:3},decode));
-  return loadSlides;
-}
-if ('IntersectionObserver' in window) {
-  const approach=new IntersectionObserver(entries=>{
-    if (entries.some(item=>item.isIntersecting) && !motion.matches) {
-      preloadCooling();
-      approach.disconnect();
-    }
-  },{rootMargin:'60% 0px'});
-  approach.observe(inside);
-}
+const coolingSequence=new FrameSequence({count:29,capacity:16,
+  url:i=>'images/cooling/slide-'+String(i).padStart(2,'0')+'.webp',
+  changed:()=>{lastProgress=-1;schedule();}});
+const near=section=>{const r=section.getBoundingClientRect();return r.top<innerHeight*1.7 && r.bottom>-innerHeight*.7;};
+function preloadCooling() { coolingSequence.prepare(); }
 function moveCooling(surface,p) {
-  if (!slides[0] || p>=1) {
-    surface.style.opacity='0';
-    return;
-  }
-  drawFrame(surface,Math.round(p*28),slides);
-  surface.style.opacity=String(1-smooth((p-.945)/.055));
+  if(p>=1) {surface.style.opacity='0';return;}
+  const request=surface===moduleLayer ? near(inside) && !document.querySelector('.film[open]') : true;
+  if(coolingSequence.draw(surface,p*28,{request}))surface.style.opacity=String(1-smooth((p-.945)/.055));
 }
 function paintInside() {
   const p = progress(inside,manual/2);
@@ -171,7 +143,7 @@ function paintInside() {
   lastProgress = p;
   const scan = smooth((p-.055)/.34);
   const open = smooth((p-.545)/.155);
-  if(p>.4 && p<.95 && !motion.matches) preloadCooling();
+  
   moveCooling(moduleLayer,clamp((p-.67)/.272));
   const vars = {
     glass: Math.min(1,scan*6), board:Math.min(1,open*1.6),
@@ -230,53 +202,30 @@ inspection.addEventListener('keydown', e => {
 
 // One shared set of camera frames for the scroll section and product film.
 // Decoding starts near the chapter. Load the ends and the centre first.
-const frames = new Array(orbitRange+1);
 const orbitCaptions = all('.orbit-caption p');
 const canvas = $('.orbit-image canvas');
-let loading, targetFrame=0;
-function drawFrame(surface, index, sequence=frames) {
-  let nearest = index;
-  for(let d=0; d<=orbitRange; d++) {
-    if (sequence[index-d]) { nearest=index-d; break; }
-    if (sequence[index+d]) { nearest=index+d; break; }
-  }
-  if (!sequence[nearest] || surface.dataset.frame===String(nearest)) return;
-  surface.getContext('2d').drawImage(sequence[nearest],0,0,surface.width,surface.height);
-  surface.dataset.frame=String(nearest);
-}
-function loadOrbit() {
-  if (loading) return loading;
-  const compact = innerWidth<=600 || navigator.connection?.saveData;
-  const folder='images/campaign/'+(compact ? 'compact/' : '');
-  const order=[0,44,22,...Array.from({length:45},(_,i)=>i).filter(i=>i%22)];
-  async function worker() {
-    while (order.length) {
-      const i=order.shift();
-      const img=new Image();
-      img.src=folder+'orbit-'+String(i).padStart(2,'0')+'.webp';
-      try {
-        await img.decode();
-        frames[i]=img;
-        drawFrame(canvas,targetFrame);
-      } catch {
-        // Keep the closest decoded frame or the original poster.
-      }
-    }
-  }
-  return loading=Promise.all(Array.from({length:4},worker));
+let targetFrame=0;
+const compactOrbit=innerWidth<=600 || navigator.connection?.saveData;
+if(compactOrbit)canvas.width=canvas.height=640;
+const orbitSequence=new FrameSequence({count:45,capacity:compactOrbit?16:22,
+  url:i=>'images/campaign/'+(compactOrbit?'compact/':'')+'orbit-'+String(i).padStart(2,'0')+'.webp',
+  changed:schedule});
+function loadOrbit() { orbitSequence.prepare(targetFrame); }
+function drawFrame(surface,index) {
+  return orbitSequence.draw(surface,index,{request:surface===canvas ? near(orbit) && !document.querySelector('.film[open]') : true});
 }
 if ('IntersectionObserver' in window) {
-  const prefetch=new IntersectionObserver(entries=>{
-    if (!entries.some(e=>e.isIntersecting)) return;
-    if (!motion.matches && !navigator.connection?.saveData) loadOrbit();
-    prefetch.disconnect();
-  },{rootMargin:'90% 0px'});
-  prefetch.observe(orbit);
-} else loadOrbit();
+  for(const [section,sequence] of [[orbit,orbitSequence],[inside,coolingSequence]]) {
+    new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting && !motion.matches && !navigator.connection?.saveData) sequence.prepare();
+      else if(!entries[0].isIntersecting && !document.querySelector('.film[open]'))sequence.release();
+    },{rootMargin:'70% 0px'}).observe(section);
+  }
+}
 function paintOrbit() {
   const p=progress(orbit,slider.valueAsNumber/orbitRange);
   targetFrame=Math.round(orbitRange*p);
-  if (targetFrame>0 && (!motion.matches || slider.matches(':focus'))) loadOrbit();
+
   drawFrame(canvas,targetFrame);
   if (slider.dataset.shown===String(targetFrame)) return;
   slider.dataset.shown=slider.value=String(targetFrame);
@@ -304,6 +253,7 @@ document.addEventListener('keydown',e=>{
 });
 header.addEventListener('focusout',e=>{if (!header.contains(e.relatedTarget)) menu(false);});
 
+let renderPausedFilm=()=>{};
 function update() {
   greeting.update();
   paintInside();
@@ -325,6 +275,7 @@ function update() {
   });
   bodyImage.style.setProperty('--zoom', motion.matches ? 1 : 1 + .095 * clamp(bodyTop / innerHeight));
   study.style.setProperty('--magnify', motion.matches ? 1 : 1 + .08 * clamp(detailTop / innerHeight));
+  renderPausedFilm();
 }
 let frame;
 function schedule() {
@@ -341,7 +292,7 @@ if ('ResizeObserver' in window) {
 layout();
 update();
 
-const angles = [...document.querySelectorAll('.angles button')];
+const angles = [...document.querySelectorAll('.angles [data-view]')];
 const fullBody = bodyImage.querySelector('img');
 for (const button of angles) {
   button.onclick = () => {
@@ -353,12 +304,37 @@ for (const button of angles) {
   };
 }
 
+const gesture=createGesture({motion,schedule});
+$('.motion-setting').onclick=()=>motion.setEnabled(motion.matches);
+motion.addEventListener('change',()=>{lastProgress=-1;schedule();});
+for(const photo of all('.surface-photo')) photo.onclick=()=>inspect(photo.querySelector('img'));
+const rail=$('.surface-rail');
+function slideSurfaces(direction) {
+  const amount=rail.querySelector('figure').getBoundingClientRect().width+24;
+  rail.scrollBy({left:amount*direction,behavior:motion.matches?'instant':'smooth'});
+}
+$('.surface-prev').onclick=()=>slideSurfaces(-1);
+$('.surface-next').onclick=()=>slideSurfaces(1);
+rail.onkeydown=e=>{
+  if(e.target!==rail)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slideSurfaces(e.key==='ArrowRight'?1:-1);}
+};
+const surfaceProgress=()=>{
+  const left=rail.scrollLeft;
+  const max=rail.scrollWidth-rail.clientWidth;
+  $('.surface-prev').disabled=left<2;
+  $('.surface-next').disabled=left>max-2;
+};
+rail.addEventListener('scroll',surfaceProgress,{passive:true});
+addEventListener('resize',surfaceProgress);
+surfaceProgress();
+
 bodyImage.addEventListener('touchstart', event => {start=event.touches[0];}, {passive:true});
 bodyImage.addEventListener('touchend', event => {
   if (!start) return;
   const dx=event.changedTouches[0].clientX-start.clientX;
   const dy=event.changedTouches[0].clientY-start.clientY;
-  if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) {
+  if (!bodyImage.classList.contains('moving') && Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) {
     const active=angles.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
     angles[(active+(dx<0 ? 1 : -1)+angles.length)%angles.length].click();
   }
@@ -393,7 +369,7 @@ function setLanguage(language) {
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.lang === language));
   }
-  fullBody.alt = imageDescription($('.angles [aria-pressed="true"]'));
+  fullBody.alt = imageDescription($('.angles [data-view][aria-pressed="true"]') || angles[0]);
   $('.study img').alt = imageDescription(currentFeature);
   for (const a of all('.sheet')) a.href='danskbot-'+language+'.pdf';
   $('.cover img').src='images/campaign/cover-'+language+'.jpg';
@@ -425,6 +401,9 @@ const film=$('.film');
 const reel=$('.screen > canvas');
 const filmGreeting=$('.greeting-film');
 const filmTurn=filmGreeting.querySelector('canvas');
+const filmWave=$('.gesture-film');
+const filmWaveCanvas=filmWave.querySelector('canvas');
+const filmChapters=all('.film-chapters button');
 const filmRoom=$('.room-film');
 const filmBay=$('.bay-film');
 const endTitle=$('.end-film');
@@ -461,9 +440,13 @@ function cue(seconds) {
   moveCooling(filmLayer,pct(10.95,12.55));
   if(time>12.5 && time<16.75) greeting.draw(filmTurn,pct(13.55,15.85));
   filmGreeting.style.opacity=fade(12.85,13.65)*(1-fade(15.95,16.75));
-  endTitle.style.opacity=fade(16.55,17.4);
+  filmWave.style.opacity=fade(16.15,16.9)*(1-fade(21.3,22.0));
+  if(time>15.9 && time<22.1)gesture.draw(filmWaveCanvas,pct(16.9,21.1));
+  endTitle.style.opacity=fade(22,22.8);
   timeline.value=String(time);
-  readout.textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' / 0:19';
+  readout.textContent='0:'+String(Math.floor(time)).padStart(2,'0')+' / 0:24';
+  const chapter=time<3.8?0:time<7.7?1:time<13.2?2:time<16.7?3:4;
+  filmChapters.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===chapter)));
 }
 function tick(now) {
   if (!playing) return;
@@ -487,6 +470,8 @@ timeline.oninput=()=>{
   baseline=performance.now()-time*1000;
 };
 for (const button of all('.play[aria-haspopup]')) button.onclick=()=>{
+  gesture.pause();
+  gesture.prepare();
   greeting.prepare();
   preloadCooling();
   filmRoom.src=room.currentSrc || room.src;
@@ -499,6 +484,9 @@ for (const button of all('.play[aria-haspopup]')) button.onclick=()=>{
 film.onclose=()=>{
   setPlayback(false);
   greeting.releaseIfAway();
+  gesture.releaseIfAway();
+  if(!near(orbit))orbitSequence.release();
+  if(!near(inside))coolingSequence.release();
 };
 document.addEventListener('visibilitychange',()=>{
   if (document.hidden && film.open) setPlayback(false);
@@ -508,6 +496,11 @@ film.onkeydown=event=>{
     event.preventDefault();
     setPlayback(!playing);
   }
+};
+renderPausedFilm=()=>{if(film.open && !playing)cue(time);};
+for(const button of filmChapters)button.onclick=()=>{
+  cue(Number(button.dataset.time));
+  baseline=performance.now()-time*1000;
 };
 
 
